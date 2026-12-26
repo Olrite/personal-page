@@ -1,7 +1,7 @@
-# Olrite
+# my lil site
 
 https://olrite.dev
 
 ![Olrite](public/avatar.gif)
 
-This is a Linktree-like site with social links for me.
+Just a site with my social links and projects.
