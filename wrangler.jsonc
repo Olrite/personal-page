@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "olrite-links",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "drop-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "olrite.dev", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  }
+}

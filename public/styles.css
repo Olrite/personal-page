@@ -1,0 +1,174 @@
+:root {
+  --bg: #121212;
+  --text: #f5f5f5;
+  --muted: rgba(245, 245, 245, 0.64);
+  --line: rgba(245, 245, 245, 0.16);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #121212;
+  --muted: rgba(18, 18, 18, 0.62);
+  --line: rgba(18, 18, 18, 0.16);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Serif Text", serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.6px;
+}
+
+a { color: var(--text); text-decoration: none; }
+
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--text); color: var(--bg); }
+
+h1, h2 { font-family: "DM Serif Text", serif; font-weight: 400; letter-spacing: 0.66px; }
+h1 { font-size: 28px; margin: 0 0 4px; }
+h2 { font-size: 22px; margin: 0 0 14px; }
+.muted { color: var(--muted); }
+
+.profile {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+  text-align: center;
+}
+.avatar {
+  display: block;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 18px;
+  object-fit: contain;
+}
+.bio { margin: 0 0 28px; }
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.icon:hover, .icon:focus-visible { background: var(--text); color: var(--bg); outline: none; }
+.icon svg { width: 22px; height: 22px; fill: currentColor; }
+.icon .check-mark { display: none; }
+.icon.copied .discord-mark { display: none; }
+.icon.copied .check-mark { display: block; }
+
+.projects { margin-top: 48px; }
+.projects h2 { font-size: 32px; margin-bottom: 18px; }
+.project {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 16px;
+  align-items: start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 18px;
+  border: 1px solid var(--text);
+  text-align: left;
+}
+.project-icon {
+  width: 213px;
+  height: 213px;
+  object-fit: cover;
+  display: block;
+}
+.project-copy { display: grid; gap: 8px; justify-items: start; min-width: 0; max-width: 274px; }
+.project h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.project p { margin: 0; }
+.project-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 42px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border: 1px solid var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.project-open:hover, .project-open:focus-visible { background: var(--text); color: var(--bg); outline: none; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 3;
+  transform: translateX(-50%) translateY(10px);
+  padding: 10px 14px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
+
+@media (max-width: 700px) {
+  .theme-toggle { top: 12px; right: 12px; }
+  .profile { padding: 64px 16px 48px; }
+  .avatar { width: 112px; height: 112px; }
+  .projects h2 { font-size: 28px; }
+  .project { grid-template-columns: 140px auto; gap: 12px; padding: 18px; }
+  .project-icon { width: 140px; height: 140px; }
+  .project-copy { max-width: none; }
+}
