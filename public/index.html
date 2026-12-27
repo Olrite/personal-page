@@ -29,7 +29,7 @@
     <link rel="icon" href="/favicon.ico?v=30" sizes="any" />
     <link rel="icon" href="/favicon-32.png?v=30" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=30" />
-    <link rel="stylesheet" href="/styles.css?v=29" />
+    <link rel="stylesheet" href="/styles.css?v=36" />
   </head>
   <body>
     <button class="theme-toggle" type="button">Light</button>
@@ -54,17 +54,26 @@
       </nav>
       <section class="projects">
         <h2>Projects</h2>
-        <article class="project">
-          <img class="project-icon" src="/senny-files.jpg" alt="THE SENNY FILES" width="213" height="213" />
-          <div class="project-copy">
-            <h3>THE SENNY FILES</h3>
-            <p class="muted">The archive of sennyk4's Twitch streams. Watch past broadcasts and browse chat statistics.</p>
-            <a class="project-open" href="https://sk4.lol" target="_blank" rel="noopener">Open</a>
-          </div>
-        </article>
+        <div class="project-list">
+          <article class="project">
+            <img class="project-icon" src="/senny-files.jpg" alt="" width="213" height="213" />
+            <a class="project-open" href="https://sk4.lol" target="_blank" rel="noopener">THE SENNY FILES</a>
+          </article>
+          <article class="project">
+            <img class="project-icon" src="/winky-lol.jpg" alt="" width="213" height="213" />
+            <a class="project-open" href="https://winky.lol" target="_blank" rel="noopener">winky.lol</a>
+          </article>
+          <article class="project">
+            <div class="project-media">
+              <img class="project-icon project-logo" src="/oma-logo.png?v=35" alt="" width="213" height="213" />
+              <span class="project-marker">Publicly archived</span>
+            </div>
+            <a class="project-open" href="https://github.com/Olrite/oma" target="_blank" rel="noopener">oma</a>
+          </article>
+        </div>
       </section>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
-    <script type="module" src="/app.js?v=29"></script>
+    <script type="module" src="/app.js?v=31"></script>
   </body>
 </html>

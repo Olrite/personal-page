@@ -11,38 +11,6 @@ themeButton.addEventListener("click", () => {
   applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
 
-const projectIcon = document.querySelector(".project-icon");
-const projectCopy = document.querySelector(".project-copy");
-const fitProjectCopy = () => {
-  projectCopy.style.width = "";
-  if (window.innerWidth <= 700) return;
-  const paragraph = projectCopy.querySelector("p");
-  const range = document.createRange();
-  range.selectNodeContents(paragraph);
-  const lineWidth = Math.max(...[...range.getClientRects()].map((rect) => rect.width));
-  const titleWidth = projectCopy.querySelector("h3").getBoundingClientRect().width;
-  const buttonWidth = projectCopy.querySelector(".project-open").getBoundingClientRect().width;
-  projectCopy.style.width = `${Math.ceil(Math.max(lineWidth, titleWidth, buttonWidth))}px`;
-};
-const syncProjectIcon = () => {
-  if (window.innerWidth <= 700) {
-    projectIcon.style.width = "";
-    projectIcon.style.height = "";
-    return;
-  }
-  const size = Math.round(projectCopy.getBoundingClientRect().height);
-  projectIcon.style.width = `${size}px`;
-  projectIcon.style.height = `${size}px`;
-};
-const syncProjectLayout = () => {
-  fitProjectCopy();
-  syncProjectIcon();
-  fitProjectCopy();
-};
-syncProjectLayout();
-window.addEventListener("resize", syncProjectLayout);
-document.fonts?.ready.then(syncProjectLayout);
-
 const discord = document.getElementById("discord");
 const toast = document.getElementById("toast");
 let resetTimer;

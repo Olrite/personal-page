@@ -57,7 +57,7 @@ h2 { font-size: 22px; margin: 0 0 14px; }
 .profile {
   flex: 1;
   width: 100%;
-  max-width: 520px;
+  max-width: 780px;
   margin: 0 auto;
   padding: 72px 24px 64px;
   text-align: center;
@@ -97,17 +97,25 @@ h2 { font-size: 22px; margin: 0 0 14px; }
 
 .projects { margin-top: 48px; }
 .projects h2 { font-size: 32px; margin-bottom: 18px; }
+.project-list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  flex-wrap: wrap;
+}
 .project {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 16px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto;
-  padding: 18px;
-  border: 1px solid var(--text);
-  text-align: left;
+}
+.project-media {
+  position: relative;
+  width: 213px;
+  height: 213px;
 }
 .project-icon {
   width: 213px;
@@ -115,22 +123,27 @@ h2 { font-size: 22px; margin: 0 0 14px; }
   object-fit: cover;
   display: block;
 }
-.project-copy { display: grid; gap: 8px; justify-items: start; min-width: 0; max-width: 274px; }
-.project h3 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 400;
+.project-logo { object-fit: contain; }
+.project-marker {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
 }
-.project p { margin: 0; }
 .project-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 120px;
   min-height: 42px;
-  margin-top: 4px;
   padding: 0 18px;
   border: 1px solid var(--text);
   letter-spacing: 0.08em;
@@ -168,7 +181,5 @@ h2 { font-size: 22px; margin: 0 0 14px; }
   .profile { padding: 64px 16px 48px; }
   .avatar { width: 112px; height: 112px; }
   .projects h2 { font-size: 28px; }
-  .project { grid-template-columns: 140px auto; gap: 12px; padding: 18px; }
-  .project-icon { width: 140px; height: 140px; }
-  .project-copy { max-width: none; }
+  .project-list { gap: 28px; }
 }
